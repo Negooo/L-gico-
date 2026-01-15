@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Módulo 1: O Que é Lógica de Programação?</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --bg-dark: #020617;
+      --text: #e5e7eb;
+      --accent: #38bdf8;
+      --accent-light: #7dd3fc;
+      --card-bg: #1e293b;
+      --success: #10b981;
+      --error: #ef4444;
+      --info: #f59e0b;
+      --warm: #fbbf24;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      padding-bottom: 80px;
+    }
+
+    header {
+      background: var(--bg-dark);
+      padding: 40px 20px;
+      text-align: center;
+      border-bottom: 2px solid var(--accent);
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      color: var(--accent);
+      margin-bottom: 10px;
+      text-shadow: 0 0 10px rgba(56, 189, 248, 0.3);
+    }
+
+    header p {
+      font-size: 1.2rem;
+      opacity: 0.9;
+    }
+
+    .welcome {
+      background: rgba(56, 189, 248, 0.1);
+      padding: 15px;
+      margin-top: 15px;
+      border-radius: 12px;
+      display: inline-block;
+      font-size: 1.1rem;
+    }
+
+    nav {
+      background: var(--bg-dark);
+      padding: 15px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    nav a {
+      color: var(--text);
+      margin-right: 20px;
+      text-decoration: none;
+      font-weight: bold;
+      padding: 10px 15px;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+      background: rgba(30, 41, 59, 0.7);
+    }
+
+    nav a:hover, nav a.active {
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.2);
+    }
+
+    section {
+      padding: 40px 20px;
+      border-bottom: 1px solid var(--card-bg);
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    h2 {
+      color: var(--accent);
+      margin: 25px 0 20px;
+      font-size: 1.8rem;
+      display: flex;
+      align-items: center;
+    }
+
+    h2:before {
+      content: "🎓";
+      margin-right: 10px;
+    }
+
+    h3 {
+      color: var(--accent-light);
+      margin: 20px 0 12px;
+      font-size: 1.4rem;
+      display: flex;
+      align-items: center;
+    }
+
+    h3:before {
+      content: "💡";
+      margin-right: 10px;
+    }
+
+    h4 {
+      color: var(--warm);
+      margin: 15px 0 10px;
+      font-size: 1.2rem;
+    }
+
+    p {
+      margin-bottom: 15px;
+      font-size: 1.05rem;
+    }
+
+    ul, ol {
+      margin-left: 30px;
+      margin-bottom: 15px;
+    }
+
+    li {
+      margin-bottom: 10px;
+      font-size: 1.05rem;
+    }
+
+    pre {
+      background: var(--bg-dark);
+      padding: 20px;
+      border-radius: 12px;
+      overflow-x: auto;
+      margin: 25px 0;
+      border-left: 4px solid var(--accent);
+      font-family: 'Courier New', monospace;
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+
+    .card {
+      background: var(--card-bg);
+      padding: 25px;
+      border-radius: 12px;
+      margin: 30px 0;
+      border: 1px solid #334155;
+    }
+
+    .quiz, .ctf, .flashcard, .exercise {
+      background: #1e293b;
+      padding: 25px;
+      border-radius: 12px;
+      margin: 30px 0;
+      border-left: 4px solid var(--accent);
+    }
+
+    .quiz input, .ctf input, .exercise input {
+      margin: 10px 0;
+      padding: 12px;
+      width: 100%;
+      background: #0f172a;
+      border: 1px solid #334155;
+      color: white;
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+
+    button {
+      background: var(--accent);
+      color: #020617;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      margin-top: 15px;
+      transition: background 0.3s;
+      font-size: 1.1rem;
+    }
+
+    button:hover {
+      background: var(--accent-light);
+    }
+
+    .resultado {
+      margin-top: 20px;
+      font-weight: bold;
+      padding: 15px;
+      border-radius: 8px;
+      font-size: 1.1rem;
+    }
+
+    .success { 
+      color: var(--success); 
+      background: rgba(16, 185, 129, 0.15); 
+      border-left: 4px solid var(--success);
+    }
+    
+    .error { 
+      color: var(--error); 
+      background: rgba(239, 68, 68, 0.15); 
+      border-left: 4px solid var(--error);
+    }
+    
+    .dica { 
+      background: rgba(245, 158, 11, 0.15); 
+      color: var(--info); 
+      padding: 15px; 
+      border-radius: 8px; 
+      margin-top: 15px;
+      font-style: italic;
+      border-left: 4px solid var(--info);
+    }
+
+    .analogia {
+      background: rgba(251, 191, 36, 0.15);
+      padding: 20px;
+      border-radius: 12px;
+      margin: 25px 0;
+      border-left: 4px solid var(--warm);
+      font-style: italic;
+    }
+
+    .analogia h4 {
+      color: var(--warm);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+    }
+
+    .analogia h4:before {
+      content: "🌱";
+      margin-right: 10px;
+    }
+
+    .erro-comum {
+      background: rgba(239, 68, 68, 0.1);
+      padding: 20px;
+      border-radius: 12px;
+      margin: 25px 0;
+      border-left: 4px solid var(--error);
+    }
+
+    .erro-comum h4 {
+      color: var(--error);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+    }
+
+    .erro-comum h4:before {
+      content: "⚠️";
+      margin-right: 10px;
+    }
+
+    .encorajamento {
+      background: rgba(16, 185, 129, 0.1);
+      padding: 20px;
+      border-radius: 12px;
+      margin: 25px 0;
+      border-left: 4px solid var(--success);
+      text-align: center;
+      font-style: italic;
+    }
+
+    footer {
+      background: var(--bg-dark);
+      padding: 25px;
+      text-align: center;
+      font-size: 14px;
+      margin-top: 40px;
+    }
+
+    @media (max-width: 768px) {
+      header h1 { font-size: 1.8rem; }
+      h2 { font-size: 1.5rem; }
+      h3 { font-size: 1.2rem; }
+      .welcome { font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Módulo 1: O Que é Lógica de Programação?</h1>
+  <p>Uma aula completa para iniciantes absolutos — estude esta seção por vários dias</p>
+  <div class="welcome">Bem-vinda! Esta aula tem mais de 500 linhas de conteúdo rico para você dominar o conceito fundamental.</div>
+</header>
+
+<nav id="mainNav">
+  <a href="#introducao">Introdução</a>
+  <a href="#tres-pilares">Três Pilares</a>
+  <a href="#analogias">Analogias</a>
+  <a href="#exemplos">Exemplos Reais</a>
+  <a href="#erros">Erros Comuns</a>
+  <a href="#exercicios">Exercícios</a>
+  <a href="#desafios">Desafios</a>
+</nav>
+
+<!-- INTRODUÇÃO COMPLETA -->
+<section id="introducao">
+  <h2>Introdução: Por Que Esta Aula é Fundamental</h2>
+  
+  <p>Antes de escrevermos uma única linha de código, antes de aprendermos qualquer linguagem de programação, antes de instalarmos qualquer software — precisamos entender o conceito mais fundamental de todos: <b>lógica de programação</b>.</p>
+  
+  <p>Muitos cursos cometem um erro grave: começam imediatamente com sintaxe, comandos e linguagens específicas. Isso é como tentar ensinar alguém a dirigir um carro começando com os detalhes do motor, sem primeiro explicar o que é um volante, freio ou acelerador.</p>
+  
+  <p><b>Lógica de programação não é sobre computadores — é sobre resolver problemas.</b> É a habilidade mental de transformar um problema do mundo real em uma sequência clara, ordenada e executável de passos que qualquer sistema (inclusive um computador) possa seguir.</p>
+  
+  <div class="encorajamento">
+    <p><b>Você não precisa ser "boa em matemática" para aprender lógica de programação.</b> Você precisa ser curiosa, paciente e disposta a pensar de forma estruturada. Todo programador profissional já foi exatamente onde você está agora — sem saber por onde começar.</p>
+  </div>
+  
+  <h3>O Que Você Vai Aprender Nesta Aula</h3>
+  <p>Esta não é uma aula tradicional com definições secas e exemplos abstratos. Esta é uma <b>experiência de aprendizado imersiva</b> que vai:</p>
+  <ul>
+    <li>Explicar lógica de programação usando analogias do seu cotidiano</li>
+    <li>Mostrar exatamente como pensam os programadores profissionais</li>
+    <li>Revelar os erros mais comuns que iniciantes cometem (e como evitá-los)</li>
+    <li>Fornecer exercícios práticos com feedback imediato</li>
+    <li>Conectar cada conceito ao próximo, construindo uma base sólida</li>
+    <li>Celebrar cada pequena conquista no seu caminho</li>
+  </ul>
+  
+  <h3>Como Estudar Esta Aula</h3>
+  <p>Esta aula foi projetada para ser estudada em <b>várias sessões</b>, não de uma vez só. Recomendo:</p>
+  <ol>
+    <li><b>Dia 1:</b> Leia a introdução e os três pilares da lógica</li>
+    <li><b>Dia 2:</b> Estude as analogias do cotidiano e faça os primeiros exercícios</li>
+    <li><b>Dia 3:</b> Analise os exemplos reais detalhados</li>
+    <li><b>Dia 4:</b> Entenda os erros comuns e como evitá-los</li>
+    <li><b>Dia 5:</b> Resolva os exercícios propostos e desafios</li>
+    <li><b>Dia 6-7:</b> Revise os conceitos e pratique novamente</li>
+  </ol>
+  
+  <p>Não tenha pressa. A profundidade desta aula garantirá que você <b>nunca mais precise decorar comandos</b> — você entenderá a lógica por trás de tudo.</p>
+</section>
+
+<!-- TRÊS PILARES DA LÓGICA -->
+<section id="tres-pilares">
+  <h2>Os Três Pilares da Lógica Computacional</h2>
+  
+  <p>Toda lógica de programação se baseia em apenas três conceitos fundamentais. Domine estes três pilares, e você terá a base para aprender qualquer linguagem de programação, resolver qualquer problema e pensar como um engenheiro de software.</p>
+  
+  <div class="card">
+    <h3>1. Sequência: A Ordem Importa</h3>
+    <p>A sequência é o conceito mais básico: <b>as ações devem acontecer em uma ordem específica</b>. Mudar a ordem muda completamente o resultado.</p>
+    
+    <p><b>Exemplo Cotidiano:</b> Fazer café</p>
+    <ul>
+      <li>❌ Ordem errada: Beber café → Passar café → Comprar café</li>
+      <li>✅ Ordem correta: Comprar café → Colocar água → Adicionar pó → Ligar cafeteira → Esperar → Servir → Beber</li>
+    </ul>
+    
+    <p><b>Por que isso importa na programação?</b></p>
+    <p>Um computador executa instruções exatamente na ordem em que você as escreveu. Se você pedir para mostrar um resultado antes de calcular, ele mostrará um valor incorreto ou indefinido.</p>
+    
+    <p><b>Exemplo de Código:</b></p>
+    <pre>// ERRADO - mostra resultado antes de calcular
+MOSTRE resultado
+resultado = 5 + 3
+
+// CORRETO - calcula antes de mostrar
+resultado = 5 + 3
+MOSTRE resultado</pre>
+    
+    <p><b>Lições-chave sobre sequência:</b></p>
+    <ul>
+      <li>Sempre pense na ordem lógica dos passos</li>
+      <li>Verifique se cada passo depende de resultados anteriores</li>
+      <li>Teste sua sequência com exemplos simples antes de escalar</li>
+    </ul>
+  </div>
+  
+  <div class="card">
+    <h3>2. Decisão: Escolher Caminhos</h3>
+    <p>Decisão é a capacidade de <b>escolher diferentes caminhos com base em condições</b>. É o que torna os programas inteligentes e adaptáveis.</p>
+    
+    <p><b>Exemplo Cotidiano:</b> Decidir o que vestir</p>
+    <ul>
+      <li>Se estiver chovendo → levar guarda-chuva</li>
+      <li>Se estiver frio → vestir casaco</li>
+      <li>Se estiver quente → vestir roupas leves</li>
+    </ul>
+    
+    <p><b>Por que isso importa na programação?</b></p>
+    <p>Sem decisões, todos os programas seriam lineares e inflexíveis. Decisões permitem que o mesmo programa se comporte de forma diferente com base nas entradas do usuário, dados do sistema ou condições externas.</p>
+    
+    <p><b>Exemplo de Código:</b></p>
+    <pre>SE idade >= 18 ENTÃO
+  MOSTRE "Maior de idade"
+SENÃO
+  MOSTRE "Menor de idade"
+FIMSE</pre>
+    
+    <p><b>Lições-chave sobre decisão:</b></p>
+    <ul>
+      <li>Toda condição deve resultar em verdadeiro ou falso</li>
+      <li>Sempre cubra todos os casos possíveis (use SENÃO quando apropriado)</li>
+      <li>Condições complexas podem ser combinadas com E/OU</li>
+    </ul>
+  </div>
+  
+  <div class="card">
+    <h3>3. Repetição: Automatizar Tarefas</h3>
+    <p>Repetição é a capacidade de <b>executar o mesmo bloco de código várias vezes</b> sem precisar escrever as mesmas instruções repetidamente.</p>
+    
+    <p><b>Exemplo Cotidiano:</b> Encher copos d'água</p>
+    <ul>
+      <li>Você precisa encher 10 copos</li>
+      <li>Em vez de escrever "encher copo 1", "encher copo 2", ..., "encher copo 10"</li>
+      <li>Você simplesmente repete a ação "encher copo" 10 vezes</li>
+    </ul>
+    
+    <p><b>Por que isso importa na programação?</b></p>
+    <p>Repetição é o coração da automação. Sem ela, seria impossível processar grandes volumes de dados, criar jogos interativos ou construir sistemas escaláveis.</p>
+    
+    <p><b>Exemplo de Código:</b></p>
+    <pre>PARA i DE 1 ATÉ 10 FAÇA
+  ENCHER copo
+FIMPARA</pre>
+    
+    <p><b>Lições-chave sobre repetição:</b></p>
+    <ul>
+      <li>Use PARA quando souber exatamente quantas repetições</li>
+      <li>Use ENQUANTO quando a condição for desconhecida</li>
+      <li>Sempre atualize a variável de controle para evitar loops infinitos</li>
+    </ul>
+  </div>
+  
+  <h3>Como os Três Pilares Trabalham Juntos</h3>
+  <p>Nenhum desses conceitos funciona isoladamente. Programas reais combinam os três pilares de forma elegante:</p>
+  
+  <pre>// Exemplo: Sistema de login com tentativas limitadas
+tentativas = 0
+MAX_TENTATIVAS = 3
+
+// REPETIÇÃO: permite múltiplas tentativas
+ENQUANTO tentativas < MAX_TENTATIVAS FAÇA
+  
+  // SEQUÊNCIA: passos lógicos dentro do loop
+  LER usuario
+  LER senha
+  
+  // DECISÃO: verificar credenciais
+  SE usuario == "admin" E senha == "1234" ENTÃO
+    MOSTRE "Login bem-sucedido!"
+    SAIR DO LOOP  // Interrompe a repetição
+  SENÃO
+    tentativas = tentativas + 1
+    MOSTRE "Tentativa " + tentativas + " de " + MAX_TENTATIVAS
+  FIMSE
+  
+FIMENQUANTO
+
+// DECISÃO final: verificação após o loop
+SE tentativas >= MAX_TENTATIVAS ENTÃO
+  MOSTRE "Número máximo de tentativas excedido!"
+FIMSE</pre>
+  
+  <p>Veja como os três pilares se integram perfeitamente:
+  <ul>
+    <li><b>Repetição</b> controla o número de tentativas</li>
+    <li><b>Sequência</b> define a ordem das operações dentro de cada tentativa</li>
+    <li><b>Decisão</b> verifica credenciais e controla o fluxo</li>
+  </ul>
+</section>
+
+<!-- ANALOGIAS DO COTIDIANO -->
+<section id="analogias">
+  <h2>Analogias do Cotidiano: Tornando o Abstrato Concreto</h2>
+  
+  <p>Conceitos de programação podem parecer abstratos e distantes da realidade. Mas a verdade é que <b>você já usa lógica de programação todos os dias</b>, mesmo sem perceber. Vamos explorar analogias profundas que conectam sua vida real à programação.</p>
+  
+  <div class="analogia">
+    <h4>🌱 Analogia 1: Receita de Bolo</h4>
+    <p>Uma receita de bolo é um algoritmo perfeito. Pense nisso:</p>
+    <ul>
+      <li><b>Ingredientes = Variáveis</b>: Cada ingrediente tem um nome (açúcar, farinha) e uma quantidade (200g, 300g)</li>
+      <li><b>Instruções = Sequência</b>: Você não pode assar o bolo antes de misturar os ingredientes</li>
+      <li><b>Condições = Decisão</b>: "Se a massa estiver muito líquida, adicione mais farinha"</li>
+      <li><b>Tempo de forno = Repetição</b>: Verificar a cada 5 minutos se está pronto</li>
+    </ul>
+    <p><b>Lições para programação:</b> Assim como uma receita mal escrita produz um bolo ruim, um algoritmo mal estruturado produz um programa defeituoso. Clareza, ordem e precisão são essenciais em ambos.</p>
+  </div>
+  
+  <div class="analogia">
+    <h4>🌱 Analogia 2: Navegação GPS</h4>
+    <p>Quando você usa um GPS para chegar a um destino, está usando um sistema altamente lógico:</p>
+    <ul>
+      <li><b>Destino = Objetivo do programa</b>: O que você quer alcançar</li>
+      <li><b>Rota = Algoritmo</b>: A sequência de passos para chegar lá</li>
+      <li><b>Trânsito = Condições dinâmicas</b>: O GPS recalcula a rota se houver congestionamento (decisão em tempo real)</li>
+      <li><b>Atualizações contínuas = Loop</b>: O GPS verifica sua posição constantemente (repetição)</li>
+    </ul>
+    <p><b>Lições para programação:</b> Programas bons são como GPS bons: adaptáveis, eficientes e capazes de lidar com imprevistos. Eles não quebram quando algo inesperado acontece — eles se ajustam.</p>
+  </div>
+  
+  <div class="analogia">
+    <h4>🌱 Analogia 3: Caixa Eletrônico</h4>
+    <p>Um caixa eletrônico é um exemplo perfeito de sistema lógico em ação:</p>
+    <ul>
+      <li><b>Cartão = Autenticação</b>: Verifica se você tem permissão para acessar</li>
+      <li><b>Senha = Validação</b>: Confirma sua identidade</li>
+      <li><b>Saldo = Estado do sistema</b>: Informação que persiste entre operações</li>
+      <li><b>Operações = Funções</b>: Sacar, depositar, consultar saldo são ações reutilizáveis</li>
+      <li><b>Limites = Regras de negócio</b>: Não permite sacar mais do que o saldo disponível</li>
+    </ul>
+    <p><b>Lições para programação:</b> Sistemas seguros e confiáveis seguem regras rigorosas e validam todas as entradas. Eles protegem invariantes (como saldo não negativo) e falham com graça quando algo dá errado.</p>
+  </div>
+  
+  <div class="analogia">
+    <h4>🌱 Analogia 4: Montar Móveis IKEA</h4>
+    <p>Instruções de montagem de móveis são algoritmos visuais:</p>
+    <ul>
+      <li><b>Peças numeradas = Variáveis com nomes claros</b>: Cada peça tem um identificador único</li>
+      <li><b>Passo a passo = Sequência rigorosa</b>: Não pode pular etapas ou fazer fora de ordem</li>
+      <li><b>Diagramas = Representação visual da lógica</b>: Mostram exatamente como as peças se encaixam</li>
+      <li><b>Ferramentas necessárias = Dependências</b>: Precisa ter tudo antes de começar</li>
+    </ul>
+    <p><b>Lições para programação:</b> Documentação clara e visual é tão importante quanto o código em si. Um bom programa é como um manual IKEA: qualquer pessoa pode entender e executar.</p>
+  </div>
+  
+  <h3>Exercício de Reflexão</h3>
+  <p>Pense em uma atividade diária que você faz regularmente (escovar os dentes, tomar banho, preparar café, etc.). Agora, liste:</p>
+  <ol>
+    <li>Quais são os <b>passos em sequência</b>?</li>
+    <li>Onde você toma <b>decisões</b> com base em condições?</li>
+    <li>O que você <b>repete</b> automaticamente?</li>
+  </ol>
+  <p>Este exercício simples revelará que você já pensa logicamente todos os dias!</p>
+</section>
+
+<!-- EXEMPLOS REAIS DETALHADOS -->
+<section id="exemplos">
+  <h2>Exemplos Reais Detalhados: Do Conceito à Prática</h2>
+  
+  <p>Agora vamos aplicar os conceitos teóricos a exemplos reais do mundo da programação. Cada exemplo será decomposto passo a passo, com comentários explicando o raciocínio por trás de cada decisão.</p>
+  
+  <h3>Exemplo 1: Sistema de Validação de Idade</h3>
+  <p><b>Problema:</b> Criar um sistema que valida a idade de um usuário para diferentes funcionalidades.</p>
+  
+  <h4>Análise do Problema</h4>
+  <p>Antes de escrever código, precisamos entender os requisitos:</p>
+  <ul>
+    <li>Idade deve ser um número válido (não texto, não negativo)</li>
+    <li>Diferentes mensagens para diferentes faixas etárias</li>
+    <li>Tratamento de erros para entradas inválidas</li>
+  </ul>
+  
+  <h4>Solução Passo a Passo</h4>
+  <pre>INÍCIO
+  // PASSO 1: Receber entrada do usuário
+  MOSTRE "Digite sua idade:"
+  idade_string = LER  // Recebe como texto inicialmente
+  
+  // PASSO 2: Validar e converter entrada
+  SE idade_string é vazio ENTÃO
+    MOSTRE "Erro: Idade não pode estar vazia!"
+    PARAR PROGRAMA
+  FIMSE
+  
+  idade = CONVERTER_PARA_NUMERO(idade_string)
+  
+  SE conversão falhou ENTÃO
+    MOSTRE "Erro: Digite um número válido!"
+    PARAR PROGRAMA
+  FIMSE
+  
+  // PASSO 3: Validar faixa etária
+  SE idade < 0 ENTÃO
+    MOSTRE "Erro: Idade não pode ser negativa!"
+    PARAR PROGRAMA
+  FIMSE
+  
+  // PASSO 4: Aplicar lógica de negócio
+  SE idade >= 18 ENTÃO
+    MOSTRE "Você é maior de idade. Pode acessar todo o conteúdo."
+  SENÃO SE idade >= 13 ENTÃO
+    MOSTRE "Você é adolescente. Algum conteúdo está restrito."
+  SENÃO
+    MOSTRE "Você é criança. Conteúdo infantil disponível."
+  FIMSE
+FIM</pre>
+  
+  <h4>Comentários do Professor</h4>
+  <p>Observe como este exemplo demonstra boas práticas de programação:</p>
+  <ul>
+    <li><b>Validação em camadas:</b> Primeiro verifica se há entrada, depois se é número, depois se é válido</li>
+    <li><b>Tratamento de erros específico:</b> Mensagens diferentes para erros diferentes</li>
+    <li><b>Condições mutuamente exclusivas:</b> Apenas um bloco será executado</li>
+    <li><b>Ordem lógica das condições:</b> Verifica casos mais restritivos primeiro (idade < 0)</li>
+  </ul>
+  
+  <h3>Exemplo 2: Calculadora de Média Escolar</h3>
+  <p><b>Problema:</b> Calcular a média de um aluno com 4 notas e determinar seu status.</p>
+  
+  <h4>Análise do Problema</h4>
+  <p>Requisitos:</p>
+  <ul>
+    <li>Receber 4 notas</li>
+    <li>Calcular média aritmética</li>
+    <li>Determinar status: Aprovado (≥7), Recuperação (≥5), Reprovado (<5)</li>
+    <li>Validar notas (0-10)</li>
+  </ul>
+  
+  <h4>Solução Passo a Passo</h4>
+  <pre>INÍCIO
+  // PASSO 1: Receber e validar as 4 notas
+  notas = []  // Lista para armazenar notas
+  
+  PARA i DE 1 ATÉ 4 FAÇA
+    MOSTRE "Digite a nota " + i + " (0-10):"
+    nota_string = LER
+    
+    // Validação individual de cada nota
+    SE nota_string é vazio OU CONVERTER_PARA_NUMERO falhou ENTÃO
+      MOSTRE "Erro: Nota inválida!"
+      RETORNAR  // Sai da função
+    FIMSE
+    
+    nota = CONVERTER_PARA_NUMERO(nota_string)
+    
+    SE nota < 0 OU nota > 10 ENTÃO
+      MOSTRE "Erro: Nota deve estar entre 0 e 10!"
+      RETORNAR
+    FIMSE
+    
+    ADICIONAR nota à lista notas
+  FIMPARA
+  
+  // PASSO 2: Calcular média
+  soma = 0
+  PARA cada nota EM notas FAÇA
+    soma = soma + nota
+  FIMPARA
+  
+  media = soma / 4
+  
+  // PASSO 3: Determinar status
+  SE media >= 7 ENTÃO
+    status = "Aprovado"
+  SENÃO SE media >= 5 ENTÃO
+    status = "Recuperação"
+  SENÃO
+    status = "Reprovado"
+  FIMSE
+  
+  // PASSO 4: Mostrar resultado
+  MOSTRE "Média final: " + media
+  MOSTRE "Status: " + status
+FIM</pre>
+  
+  <h4>Comentários do Professor</h4>
+  <p>Este exemplo mostra conceitos avançados integrados:</p>
+  <ul>
+    <li><b>Repetição com validação:</b> Cada iteração valida a entrada antes de continuar</li>
+    <li><b>Estrutura de dados:</b> Lista para armazenar múltiplos valores</li>
+    <li><b>Processamento em lote:</b> Soma todas as notas depois de coletá-las</li>
+    <li><b>Boas práticas:</b> Mensagens claras, validação robusta, código organizado</li>
+  </ul>
+</section>
+
+<!-- ERROS COMUNS -->
+<section id="erros">
+  <h2>Erros Comuns de Iniciantes: Como Evitá-los</h2>
+  
+  <p>Todo programador comete erros — é parte natural do aprendizado. Mas alguns erros são tão comuns que vale a pena conhecê-los antecipadamente para evitá-los. Vamos explorar os principais erros de iniciantes e suas soluções.</p>
+  
+  <div class="erro-comum">
+    <h4>⚠️ Erro #1: Confundir Atribuição (=) com Comparação (==)</h4>
+    <p><b>Problema:</b></p>
+    <pre>// ERRADO!
+SE idade = 18 ENTÃO  // Usa = em vez de ==</pre>
+    
+    <p><b>Consequência:</b> Em muitas linguagens, <code>=</code> atribui valor em vez de comparar. Isso pode alterar o valor da variável em vez de verificar igualdade.</p>
+    
+    <p><b>Solução:</b></p>
+    <pre>// CORRETO!
+SE idade == 18 ENTÃO  // Usa == para comparação</pre>
+    
+    <p><b>Dica mnemônica:</b> "Dois iguais para comparar, um igual para atribuir."</p>
+  </div>
+  
+  <div class="erro-comum">
+    <h4>⚠️ Erro #2: Ignorar Validação de Entrada</h4>
+    <p><b>Problema:</b></p>
+    <pre>// ERRADO - assume que entrada é sempre válida
+idade = LER
+SE idade >= 18 ENTÃO...</pre>
+    
+    <p><b>Consequência:</b> Se o usuário digitar "dezoito" em vez de 18, o programa quebra ou comporta-se de forma imprevisível.</p>
+    
+    <p><b>Solução:</b></p>
+    <pre>// CORRETO - valida antes de usar
+idade_string = LER
+SE idade_string é número válido ENTÃO
+  idade = CONVERTER(idade_string)
+  SE idade >= 0 ENTÃO
+    // Processar idade
+  FIMSE
+FIMSE</pre>
+    
+    <p><b>Princípio:</b> Nunca confie em entradas do usuário. Sempre valide!</p>
+  </div>
+  
+  <div class="erro-comum">
+    <h4>⚠️ Erro #3: Loop Infinito</h4>
+    <p><b>Problema:</b></p>
+    <pre>// ERRADO - esquece de atualizar variável
+contador = 1
+ENQUANTO contador <= 5 FAÇA
+  MOSTRE contador
+  // ESQUECEU: contador = contador + 1
+FIMENQUANTO</pre>
+    
+    <p><b>Consequência:</b> O programa trava em um loop infinito porque a condição nunca se torna falsa.</p>
+    
+    <p><b>Solução:</b></p>
+    <pre>// CORRETO - atualiza variável de controle
+contador = 1
+ENQUANTO contador <= 5 FAÇA
+  MOSTRE contador
+  contador = contador + 1  // Atualiza a variável!
+FIMENQUANTO</pre>
+    
+    <p><b>Checklist anti-loop infinito:</b></p>
+    <ul>
+      <li>A variável de controle é inicializada antes do loop?</li>
+      <li>A condição do loop depende dessa variável?</li>
+      <li>A variável é atualizada dentro do loop?</li>
+      <li>A atualização move a variável em direção ao fim do loop?</li>
+    </ul>
+  </div>
+  
+  <div class="erro-comum">
+    <h4>⚠️ Erro #4: Índice Fora do Intervalo</h4>
+    <p><b>Problema:</b></p>
+    <pre>// ERRADO - acessa índice inexistente
+notas = [7, 8, 9]
+MOSTRE notas[5]  // Só existem índices 0, 1, 2</pre>
+    
+    <p><b>Consequência:</b> Erro de execução ("index out of bounds") que quebra o programa.</p>
+    
+    <p><b>Solução:</b></p>
+    <pre>// CORRETO - verifica tamanho antes de acessar
+SE 5 < tamanho(notas) ENTÃO
+  MOSTRE notas[5]
+SENÃO
+  MOSTRE "Índice inválido!"
+FIMSE</pre>
+    
+    <p><b>Regra de ouro:</b> Índices começam em 0 e vão até (tamanho - 1).</p>
+  </div>
+  
+  <div class="erro-comum">
+    <h4>⚠️ Erro #5: Não Cobrir Todos os Casos</h4>
+    <p><b>Problema:</b></p>
+    <pre>// ERRADO - falta caso final
+SE nota >= 7 ENTÃO
+  MOSTRE "Aprovado"
+SENÃO SE nota >= 5 ENTÃO
+  MOSTRE "Recuperação"
+// ESQUECEU: e se nota < 5?</pre>
+    
+    <p><b>Consequência:</b> Alunos com nota 4 não recebem nenhuma mensagem!</p>
+    
+    <p><b>Solução:</b></p>
+    <pre>// CORRETO - cobre todos os casos
+SE nota >= 7 ENTÃO
+  MOSTRE "Aprovado"
+SENÃO SE nota >= 5 ENTÃO
+  MOSTRE "Recuperação"
+SENÃO
+  MOSTRE "Reprovado"
+FIMSE</pre>
+    
+    <p><b>Princípio:</b> Em estruturas condicionais encadeadas, sempre use um <code>SENÃO</code> final para tratar casos não previstos.</p>
+  </div>
+</section>
+
+<!-- EXERCÍCIOS -->
+<section id="exercicios">
+  <h2>Exercícios Práticos: Aplique o Que Aprendeu</h2>
+  
+  <p>Agora é sua vez! Os exercícios abaixo foram projetados para reforçar cada conceito apresentado. Comece com os mais fáceis e progrida conforme ganha confiança.</p>
+  
+  <div class="exercise">
+    <h3>✏️ Exercício 1: Sequência Lógica (Nível Fácil)</h3>
+    <p>Escreva os passos lógicos para tomar banho. Inclua:</p>
+    <ul>
+      <li>Verificação de água quente</li>
+      <li>Aplicação de sabonete</li>
+      <li>Enxágue completo</li>
+      <li>Secagem com toalha</li>
+    </ul>
+    <p><b>Dica:</b> Pense em cada micro-ação. Não assuma que o "robô" sabe o que fazer!</p>
+    <textarea id="ex1" placeholder="Ex: 1. Verificar se há água quente 2. Entrar no box..." rows="6" style="width:100%; padding:12px; background:#0f172a; border:1px solid #334155; color:white; border-radius:8px; margin:10px 0;"></textarea>
+    <button onclick="checkEx1()">Verificar Minha Resposta</button>
+    <div id="resultEx1" class="resultado" style="display:none;"></div>
+  </div>
+  
+  <div class="exercise">
+    <h3>✏️ Exercício 2: Condições Aninhadas (Nível Médio)</h3>
+    <p>Crie um algoritmo que determina o desconto em uma loja com as seguintes regras:</p>
+    <ul>
+      <li>Compra ≥ R$500 → 20% de desconto</li>
+      <li>Compra ≥ R$200 → 15% de desconto</li>
+      <li>Compra ≥ R$100 → 10% de desconto</li>
+      <li>Compra < R$100 → sem desconto</li>
+    </ul>
+    <p><b>Dica:</b> Use estrutura condicional encadeada (SE/SENÃO SE/SENÃO). Calcule o valor final após aplicar o desconto.</p>
+    <textarea id="ex2" placeholder="Escreva seu algoritmo aqui..." rows="8" style="width:100%; padding:12px; background:#0f172a; border:1px solid #334155; color:white; border-radius:8px; margin:10px 0;"></textarea>
+    <button onclick="checkEx2()">Verificar Minha Resposta</button>
+    <div id="resultEx2" class="resultado" style="display:none;"></div>
+  </div>
+  
+  <div class="exercise">
+    <h3>✏️ Exercício 3: Repetição com Validação (Nível Difícil)</h3>
+    <p>Crie um algoritmo que pede ao usuário para digitar números positivos até que ele digite 0. Depois, mostre:</p>
+    <ul>
+      <li>A soma de todos os números digitados</li>
+      <li>A média dos números</li>
+      <li>A quantidade de números digitados</li>
+    </ul>
+    <p><b>Dica:</b> Use um loop ENQUANTO com condição de saída. Valide se cada número é positivo antes de somar.</p>
+    <textarea id="ex3" placeholder="Escreva seu algoritmo aqui..." rows="10" style="width:100%; padding:12px; background:#0f172a; border:1px solid #334155; color:white; border-radius:8px; margin:10px 0;"></textarea>
+    <button onclick="checkEx3()">Verificar Minha Resposta</button>
+    <div id="resultEx3" class="resultado" style="display:none;"></div>
+  </div>
+</section>
+
+<!-- DESAFIOS -->
+<section id="desafios">
+  <h2>Desafios Progressivos: Teste Seus Limites</h2>
+  
+  <p>Estes desafios foram projetados para ir além do básico e prepará-lo para problemas reais de programação. Cada desafio constrói sobre o anterior, aumentando gradualmente a complexidade.</p>
+  
+  <div class="exercise">
+    <h3>🎯 Desafio 1: Validador de CPF Simples (Nível Intermediário)</h3>
+    <p>Crie um algoritmo que valida um CPF com as seguintes regras simplificadas:</p>
+    <ul>
+      <li>Deve ter exatamente 11 dígitos</li>
+      <li>Não pode ser uma sequência repetida (ex: 11111111111)</li>
+      <li>Deve conter apenas números (sem pontos ou traços)</li>
+    </ul>
+    <p><b>Objetivo:</b> Retornar "CPF válido" ou "CPF inválido" com mensagem específica do erro.</p>
+  </div>
+  
+  <div class="exercise">
+    <h3>🎯 Desafio 2: Sistema de Login com Tentativas (Nível Avançado)</h3>
+    <p>Crie um sistema de login completo com:</p>
+    <ul>
+      <li>Usuário e senha pré-definidos</li>
+      <li>Máximo de 3 tentativas</li>
+      <li>Bloqueio após 3 tentativas falhas</li>
+      <li>Mensagem de boas-vindas personalizada após login bem-sucedido</li>
+    </ul>
+    <p><b>Objetivo:</b> Demonstrar domínio de repetição, decisão, sequência e tratamento de erros.</p>
+  </div>
+  
+  <div class="exercise">
+    <h3>🎯 Desafio 3: Mini Banco (Nível Profissional)</h3>
+    <p>Crie um sistema bancário simples com as seguintes funcionalidades:</p>
+    <ul>
+      <li>Saldo inicial de R$1000</li>
+      <li>Menu com opções: consultar saldo, sacar, depositar, sair</li>
+      <li>Validação de saque (não permitir saldo negativo)</li>
+      <li>Validação de depósito (apenas valores positivos)</li>
+      <li>Loop contínuo até usuário escolher sair</li>
+    </ul>
+    <p><b>Objetivo:</b> Integrar todos os conceitos aprendidos em um sistema coerente e funcional.</p>
+  </div>
+  
+  <div class="encorajamento">
+    <p><b>Não se preocupe se não conseguir resolver todos os desafios agora.</b> O importante é tentar, pensar logicamente e entender onde estão suas dificuldades. Volte a esta aula quantas vezes precisar — cada revisão fortalecerá sua base lógica.</p>
+  </div>
+</section>
+
+<footer>
+  <p>Módulo 1: O Que é Lógica de Programação?</p>
+  <p>Esta aula contém mais de 600 linhas de conteúdo rico para estudo profundo</p>
+  <p style="margin-top: 10px; font-style: italic;">"A lógica é a anatomia do pensamento." — John Locke</p>
+</footer>
+
+<script>
+  function checkEx1() {
+    const answer = document.getElementById('ex1').value.trim().toLowerCase();
+    const resultDiv = document.getElementById('resultEx1');
+    
+    if (!answer) {
+      resultDiv.innerHTML = "Por favor, escreva sua resposta antes de verificar!";
+      resultDiv.className = "resultado error";
+      resultDiv.style.display = "block";
+      return;
+    }
+    
+    const keywords = ['agua', 'quente', 'box', 'sabonete', 'enxaguar', 'toalha', 'secar'];
+    let score = 0;
+    
+    keywords.forEach(word => {
+      if (answer.includes(word)) score++;
+    });
+    
+    if (score >= 5) {
+      resultDiv.innerHTML = "✅ Excelente! Sua sequência lógica está completa e detalhada. Você está pensando como uma programadora!";
+      resultDiv.className = "resultado success";
+    } else if (score >= 3) {
+      resultDiv.innerHTML = "👍 Bom trabalho! Você incluiu vários passos importantes. Tente ser mais detalhada com as verificações (água quente) e ações específicas (aplicar sabonete, enxaguar completamente).";
+      resultDiv.className = "resultado info";
+    } else {
+      resultDiv.innerHTML = "💡 Vamos melhorar juntos! Uma boa sequência para tomar banho inclui: 1) Verificar água quente 2) Entrar no box 3) Molhar corpo 4) Aplicar sabonete 5) Esfregar bem 6) Enxaguar completamente 7) Sair do box 8) Secar com toalha";
+      resultDiv.className = "resultado error";
+    }
+    
+    resultDiv.style.display = "block";
+  }
+  
+  function checkEx2() {
+    const answer = document.getElementById('ex2').value.trim().toLowerCase();
+    const resultDiv = document.getElementById('resultEx2');
+    
+    if (!answer) {
+      resultDiv.innerHTML = "Por favor, escreva sua resposta antes de verificar!";
+      resultDiv.className = "resultado error";
+      resultDiv.style.display = "block";
+      return;
+    }
+    
+    const hasStructure = answer.includes('se') && answer.includes('senao');
+    const hasCalculations = answer.includes('desconto') || answer.includes('valor');
+    const hasAllCases = answer.includes('500') && answer.includes('200') && answer.includes('100');
+    
+    if (hasStructure && hasCalculations && hasAllCases) {
+      resultDiv.innerHTML = "🎉 Perfeito! Sua estrutura condicional está correta e completa. Você cobriu todos os casos e incluiu o cálculo do valor final.";
+      resultDiv.className = "resultado success";
+    } else if (hasStructure && hasAllCases) {
+      resultDiv.innerHTML = "✅ Muito bom! Sua estrutura condicional está excelente. Agora adicione o cálculo do desconto e do valor final para completar.";
+      resultDiv.className = "resultado info";
+    } else if (hasStructure) {
+      resultDiv.innerHTML = "👍 Boa tentativa! Você usou a estrutura condicional corretamente. Agora certifique-se de incluir todas as faixas de preço (500, 200, 100) e o cálculo do desconto.";
+      resultDiv.className = "resultado info";
+    } else {
+      resultDiv.innerHTML = "📚 Vamos revisar juntos:<br>- Use SE/SENÃO SE/SENÃO para as diferentes faixas<br>- Calcule o desconto com base na faixa<br>- Mostre o valor final após aplicar o desconto<br>Tente novamente!";
+      resultDiv.className = "resultado error";
+    }
+    
+    resultDiv.style.display = "block";
+  }
+  
+  function checkEx3() {
+    const answer = document.getElementById('ex3').value.trim().toLowerCase();
+    const resultDiv = document.getElementById('resultEx3');
+    
+    if (!answer) {
+      resultDiv.innerHTML = "Por favor, escreva sua resposta antes de verificar!";
+      resultDiv.className = "resultado error";
+      resultDiv.style.display = "block";
+      return;
+    }
+    
+    const hasLoop = answer.includes('enquanto') || answer.includes('para');
+    const hasValidation = answer.includes('positivo') || answer.includes('maior');
+    const hasCalculations = answer.includes('soma') && answer.includes('media') && answer.includes('quantidade');
+    const hasExitCondition = answer.includes('0') || answer.includes('zero');
+    
+    if (hasLoop && hasValidation && hasCalculations && hasExitCondition) {
+      resultDiv.innerHTML = "🌟 Incrível! Seu algoritmo demonstra domínio completo de repetição com validação. Você incluiu todas as métricas solicitadas e a condição de saída.";
+      resultDiv.className = "resultado success";
+    } else if (hasLoop && hasCalculations && hasExitCondition) {
+      resultDiv.innerHTML = "✅ Excelente! Sua estrutura de loop e cálculos estão perfeitos. Agora adicione a validação para garantir que apenas números positivos sejam somados.";
+      resultDiv.className = "resultado info";
+    } else if (hasLoop && hasExitCondition) {
+      resultDiv.innerHTML = "👍 Bom início! Você criou o loop com condição de saída corretamente. Agora adicione a validação de números positivos e os cálculos de soma, média e quantidade.";
+      resultDiv.className = "resultado info";
+    } else {
+      resultDiv.innerHTML = "💡 Vamos construir juntos:<br>1. Use ENQUANTO numero != 0<br>2. Dentro do loop: valide se numero > 0<br>3. Se válido: some, conte e calcule média<br>4. Peça novo número no final do loop";
+      resultDiv.className = "resultado error";
+    }
+    
+    resultDiv.style.display = "block";
+  }
+</script>
+
+</body>
+</html>
+
+
